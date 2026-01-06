@@ -1,0 +1,4 @@
+{"question": "What is the return window?", "expected_contains": ["30 days"], "expected_pages": [1]}
+{"question": "What are the support hours?", "expected_contains": ["monday", "friday", "9:00", "5:00"], "expected_pages": [1]}
+{"question": "How long is the MetroPack Backpack warranty?", "expected_contains": ["1-year"], "expected_pages": [2]}
+{"question": "Do you sell customer data?", "expected_contains": ["do not sell"], "expected_pages": [2]}

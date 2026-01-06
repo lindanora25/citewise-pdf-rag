@@ -1,0 +1,10 @@
+{"question":"What is the name of the model architecture proposed in the paper?","expected_contains":["transformer"],"expected_pages":[]}
+{"question":"Does the proposed model use recurrence?","expected_contains":["no"],"expected_pages":[]}
+{"question":"Does the proposed model use convolution?","expected_contains":["no"],"expected_pages":[]}
+{"question":"What are the two main components of the Transformer architecture?","expected_contains":["encoder","decoder"],"expected_pages":[]}
+{"question":"What mechanism allows the model to focus on different positions in the input sequence?","expected_contains":["attention"],"expected_pages":[]}
+{"question":"What type of attention is primarily used in the Transformer?","expected_any":["self-attention","multi-head attention","multi-head"],"expected_pages":[]}
+{"question":"How is order information injected into the model?","expected_contains":["positional"],"expected_pages":[]}
+{"question":"What is the purpose of multi-head attention?","expected_contains":["jointly attend","representation subspaces"],"expected_pages":[]}
+{"question":"What task/dataset is used for the main machine translation results?","expected_contains":["translation"],"expected_pages":[]}
+{"question":"What is the key claimed benefit regarding training parallelization?","expected_contains":["parallel"],"expected_pages":[]}

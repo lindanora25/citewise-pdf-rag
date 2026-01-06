@@ -1,0 +1,31 @@
+services:
+  ollama:
+    image: ollama/ollama
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+  app:
+    build: .
+    container_name: pdf-rag-app
+    depends_on:
+      - ollama
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - OLLAMA_MODEL=llama3.1
+      - CHROMA_PERSIST_DIR=/app/chroma_store
+      - GRADIO_SHARE=
+    ports:
+      - "7860:7860"
+    volumes:
+      - chroma:/app/chroma_store
+
+volumes:
+  ollama:
+  chroma:
+
+# GPU notes:
+# - The official ollama/ollama image supports NVIDIA GPUs when you have NVIDIA Container Toolkit installed.
+#   See Ollama docs/blog and Docker Hub page for the exact run flags.

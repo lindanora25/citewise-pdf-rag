@@ -11,12 +11,27 @@ CiteWise is a **local-first** PDF assistant that lets you **ask questions**, **g
 
 ---
 
+## Recruiter TL;DR
+
+- **What it is:** A **local-first PDF RAG assistant** (Q&A + summarization) with **page citations** and **retrieved evidence preview**.
+- **Why it matters:** Designed to **reduce hallucinations**—includes an evaluation harness + **abstention (“I don’t know”) metric** for unanswerable questions.
+- **Proof it works:** Achieved **100% pass@1 + 100% citation hit-rate** on two eval sets, plus **100% unknown_accuracy** on an unanswerable set (see **Results**).
+
+**Run it locally**
+
+````bash
+ollama pull llama3.1
+pip install -r requirements.txt
+GRADIO_SHARE=1 python app.py
+
+---
+
 ## Demo
 
-**Q&A with citations + retrieved evidence**  
+**Q&A with citations + retrieved evidence**
 ![CiteWise Q&A Demo](docs/demo_qa.gif)
 
-**Summarization with page citations**  
+**Summarization with page citations**
 ![CiteWise Summary Demo](docs/demo_summary.gif)
 
 ---
@@ -34,24 +49,25 @@ CiteWise is a **local-first** PDF assistant that lets you **ask questions**, **g
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  A[PDF Upload] --> B[PyPDFLoader]
-  B --> C[Chunking: RecursiveCharacterTextSplitter]
-  C --> D[Embeddings: sentence-transformers]
-  D --> E[(Chroma Vector DB)]
-  E --> F[Retriever (top-k chunks)]
-  F --> G[LLM: Ollama (llama3.1)]
-  G --> H[Answer / Summary + Page Citations]
-  F --> I[Evidence Preview (top chunks)]
-```
+```flowchart LR
+  A[PDF Upload] --> B[Load PDF]
+  B --> C[Chunk Text]
+  C --> D[Embed Chunks]
+  D --> E[(Chroma Vector Store)]
+  E --> F[Retrieve Top K]
+  F --> G[Ollama LLM]
+  G --> H[Answer or Summary]
+  H --> I[Page Citations]
+  F --> J[Evidence Preview]
+-> I[Evidence Preview (top chunks)]
+````
 
 ---
 
 ## Repo structure
 
 ```
-rag-doc-summarizer/
+citewise-pdf-rag/
 ├─ app.py
 ├─ docs/
 │  ├─ demo_qa.gif
@@ -273,6 +289,14 @@ python -m scripts.evaluate \
 # 9) Run the UI with a public link
 GRADIO_SHARE=1 python app.py
 ```
+
+---
+
+## Engineering highlights (what I learned)
+
+- **Persistent indexing + caching:** Avoided repeated embedding by persisting Chroma per-PDF fingerprint and reloading indexes for fast re-runs.
+- **Grounded answers with citations:** Returned answers alongside **page-level citations**, plus an optional **evidence preview** of retrieved chunks.
+- **Evaluation beyond “it works”:** Built a lightweight eval harness measuring **pass@1**, **citation hit-rate**, **latency**, and **unknown_accuracy** (abstention reliability).
 
 ---
 

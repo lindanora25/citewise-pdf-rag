@@ -19,10 +19,11 @@ CiteWise is a **local-first** PDF assistant that lets you **ask questions**, **g
 
 **Run it locally**
 
-````bash
+```bash
 ollama pull llama3.1
 pip install -r requirements.txt
 GRADIO_SHARE=1 python app.py
+```
 
 ---
 
@@ -49,18 +50,16 @@ GRADIO_SHARE=1 python app.py
 
 ## Architecture
 
-```flowchart LR
-  A[PDF Upload] --> B[Load PDF]
-  B --> C[Chunk Text]
-  C --> D[Embed Chunks]
-  D --> E[(Chroma Vector Store)]
-  E --> F[Retrieve Top K]
-  F --> G[Ollama LLM]
-  G --> H[Answer or Summary]
-  H --> I[Page Citations]
-  F --> J[Evidence Preview]
--> I[Evidence Preview (top chunks)]
-````
+flowchart LR
+A[PDF Upload] --> B[Load PDF]
+B --> C[Chunk Text]
+C --> D[Embed Chunks]
+D --> E[(Chroma Vector Store)]
+E --> F[Retrieve Top K]
+F --> G[Ollama LLM]
+G --> H[Answer or Summary]
+H --> I[Page Citations]
+F --> J[Evidence Preview]
 
 ---
 
@@ -128,7 +127,7 @@ mkdir -p ./chroma_store
 python app.py
 ```
 
-Gradio will print the local URL.  
+Gradio will print the local URL.
 If you want a public share link:
 
 ```bash
@@ -331,3 +330,7 @@ pip install -r requirements.txt
 ```
 
 This repo intentionally avoids LangChain's `chains` modules to reduce version friction.
+
+```
+
+```
